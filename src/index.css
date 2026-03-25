@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-pixel: "Press Start 2P", system-ui;
+  --font-silk: "Silkscreen", system-ui;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-[#000000] text-[#00fff9] antialiased overflow-hidden;
+    font-family: var(--font-silk);
+  }
+}
+
+@layer utilities {
+  .scanline {
+    width: 100%;
+    height: 100px;
+    z-index: 9999;
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(255, 255, 255, 0.2) 10%, rgba(0, 0, 0, 0.1) 100%);
+    opacity: 0.1;
+    position: absolute;
+    bottom: 100%;
+    animation: scanline 6s linear infinite;
+  }
+
+  @keyframes scanline {
+    0% { bottom: 100%; }
+    80% { bottom: 100%; }
+    100% { bottom: -100px; }
+  }
+
+  .crt-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    z-index: 9998;
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+  }
+
+  @keyframes noise {
+    0% { transform: translate(0,0) }
+    10% { transform: translate(-5%,-5%) }
+    20% { transform: translate(-10%,5%) }
+    30% { transform: translate(5%,-10%) }
+    40% { transform: translate(-5%,15%) }
+    50% { transform: translate(-10%,5%) }
+    60% { transform: translate(15%,0) }
+    70% { transform: translate(0,10%) }
+    80% { transform: translate(-15%,0) }
+    90% { transform: translate(10%,5%) }
+    100% { transform: translate(5%,0) }
+  }
+
+  .noise {
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background-image: url('https://grainy-gradients.vercel.app/noise.svg');
+    opacity: 0.05;
+    z-index: 9997;
+    pointer-events: none;
+    animation: noise 0.2s infinite;
+  }
+
+  @keyframes glitch-tear {
+    0% { clip-path: inset(80% 0 0 0); transform: translate(-5px, -5px); }
+    10% { clip-path: inset(10% 0 80% 0); transform: translate(5px, 5px); }
+    20% { clip-path: inset(50% 0 30% 0); transform: translate(-5px, 5px); }
+    30% { clip-path: inset(30% 0 50% 0); transform: translate(5px, -5px); }
+    40% { clip-path: inset(10% 0 80% 0); transform: translate(-5px, -5px); }
+    50% { clip-path: inset(80% 0 10% 0); transform: translate(5px, 5px); }
+    60% { clip-path: inset(40% 0 40% 0); transform: translate(-5px, 5px); }
+    70% { clip-path: inset(70% 0 10% 0); transform: translate(5px, -5px); }
+    80% { clip-path: inset(20% 0 60% 0); transform: translate(-5px, -5px); }
+    90% { clip-path: inset(60% 0 20% 0); transform: translate(5px, 5px); }
+    100% { clip-path: inset(80% 0 0 0); transform: translate(-5px, 5px); }
+  }
+
+  .glitch-tear {
+    position: relative;
+  }
+
+  .glitch-tear::before, .glitch-tear::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: inherit;
+  }
+
+  .glitch-tear::before {
+    left: 2px;
+    text-shadow: -2px 0 #ff00ff;
+    animation: glitch-tear 2s infinite linear alternate-reverse;
+  }
+
+  .glitch-tear::after {
+    left: -2px;
+    text-shadow: -2px 0 #00ffff;
+    animation: glitch-tear 3s infinite linear alternate-reverse;
+  }
+}
